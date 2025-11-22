@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>NeoShop — Carrinho</title>
+	<link rel="stylesheet" href="style.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header class="navbar">
+		<div class="container nav-inner">
+			<a class="logo" href="index.html">NeoShop</a>
+			<nav class="nav-links">
+				<a href="index.html">Home</a>
+				<a href="login.html">Login</a>
+				<a href="cadastro.html">Cadastro</a>
+				<a href="carrinho.html" class="active">Carrinho</a>
+				<a href="historico.html">Histórico</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container cart">
+		<h1>Seu carrinho</h1>
+		<div id="cart-container"></div>
+
+		<div class="cart-actions">
+			<a href="index.html" class="btn btn-outline">Continuar comprando</a>
+			<a href="checkout.html" class="btn">Ir para checkout</a>
+		</div>
+	</main>
+
+	<footer class="footer">
+		<div class="container footer-grid">
+			<div>
+				<h4>NeoShop</h4>
+				<p>Tecnologia e estilo no mesmo lugar.</p>
+			</div>
+			<div>
+				<h4>Contato</h4>
+				<p>Email: contato@neoshop.com</p>
+				<p>Telefone: (11) 99999-9999</p>
+			</div>
+			<div>
+				<h4>Redes</h4>
+				<p>
+					<a href="#"><i class="fab fa-instagram"></i> Instagram</a><br />
+					<a href="#"><i class="fab fa-tiktok"></i> TikTok</a><br />
+					<a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+				</p>
+			</div>
+		</div>
+		<p class="copy">© 2025 NeoShop — Todos os direitos reservados.</p>
+	</footer>
+
+	<script src="script.js" defer></script>
+	<script>
+		document.addEventListener("DOMContentLoaded", () => {
+			renderCart("#cart-container");
+		});
+	</script>
+</body>
+</html>

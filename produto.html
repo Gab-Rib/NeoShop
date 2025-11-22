@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>NeoShop — Produto</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+	<link rel="stylesheet" href="style.css" />
+
+	<script src="script.js" defer></script>
+</head>
+
+<body>
+	<!-- Navbar -->
+	<header class="navbar">
+		<div class="container nav-inner">
+			<a class="logo" href="index.html">NeoShop</a>
+
+			<form class="search" onsubmit="return false;">
+				<input type="text" placeholder="Buscar produtos..." aria-label="Buscar" />
+				<button class="btn"><i class="fa fa-search"></i></button>
+			</form>
+
+			<nav class="nav-links">
+				<a href="index.html">Home</a>
+				<a href="login.html">Login</a>
+				<a href="cadastro.html">Cadastro</a>
+				<a href="carrinho.html">Carrinho</a>
+				<a href="historico.html">Histórico</a>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Conteúdo -->
+	<main class="container product">
+		<nav class="breadcrumbs">
+			<a href="index.html">Home</a> / <span id="bc-prod">Produto</span>
+		</nav>
+
+		<div class="product-grid">
+			<!-- Imagem -->
+			<div class="product-media">
+				<img id="product-image" src="" alt="Produto NeoShop" />
+			</div>
+
+			<!-- Infos -->
+			<div class="product-info">
+				<h1 id="product-title">Produto</h1>
+				<p id="product-price" class="price price-lg">R$ 0,00</p>
+				<p id="product-desc" class="desc">Descrição do produto.</p>
+
+				<div class="actions">
+					<button id="btn-add" class="btn btn-lg">Adicionar ao carrinho</button>
+					<a class="btn btn-outline" href="carrinho.html">Ir para o carrinho</a>
+				</div>
+
+				<ul id="features-list" class="features"></ul>
+			</div>
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer class="footer">
+		<div class="container footer-grid">
+			<div>
+				<h4>NeoShop</h4>
+				<p>Tecnologia e estilo no mesmo lugar.</p>
+			</div>
+
+			<div>
+				<h4>Contato</h4>
+				<p>Email: contato@neoshop.com</p>
+				<p>Telefone: (11) 99999-9999</p>
+			</div>
+
+			<div>
+				<h4>Redes</h4>
+				<p>
+					<a href="#"><i class="fab fa-instagram"></i> Instagram</a><br />
+					<a href="#"><i class="fab fa-tiktok"></i> TikTok</a><br />
+					<a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+				</p>
+			</div>
+		</div>
+		<p class="copy">© 2025 NeoShop — Todos os direitos reservados.</p>
+	</footer>
+
+	<!-- Script específico desta página -->
+	<script>
+		document.addEventListener("DOMContentLoaded", () => {
+			// Carregar dados do produto
+			loadProductDetail();
+
+			// Capturar ID do produto
+			const params = new URLSearchParams(window.location.search);
+			const id = Number(params.get("id"));
+
+			// Botão adicionar ao carrinho
+			const btn = document.getElementById("btn-add");
+			btn.addEventListener("click", () => {
+				addToCartById(id);
+				btn.innerText = "Adicionado!";
+				btn.disabled = true;
+				alert("Adicionado ao carrinho!");
+			});
+		});
+	</script>
+
+</body>
+</html>

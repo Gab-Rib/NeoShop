@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>NeoShop — Histórico</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+	<link rel="stylesheet" href="style.css" />
+
+	<script src="script.js" defer></script>
+</head>
+
+<body>
+	<header class="navbar">
+		<div class="container nav-inner">
+			<a class="logo" href="index.html">NeoShop</a>
+			<form class="search" onsubmit="return false;">
+				<input type="text" placeholder="Buscar produtos..." aria-label="Buscar" />
+				<button class="btn"><i class="fa fa-search"></i></button>
+			</form>
+			<nav class="nav-links">
+				<a href="index.html">Home</a>
+				<a href="login.html">Login</a>
+				<a href="cadastro.html">Cadastro</a>
+				<a href="carrinho.html">Carrinho</a>
+				<a href="historico.html" class="active">Histórico</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container orders">
+		<h1>Histórico de compras</h1>
+		<div id="history-container"></div>
+	</main>
+
+	<footer class="footer">
+		<div class="container footer-grid">
+			<div>
+				<h4>NeoShop</h4>
+				<p>Tecnologia e estilo no mesmo lugar.</p>
+			</div>
+			<div>
+				<h4>Contato</h4>
+				<p>Email: contato@neoshop.com</p>
+				<p>Telefone: (11) 99999-9999</p>
+			</div>
+			<div>
+				<h4>Redes</h4>
+				<p>
+					<a href="#"><i class="fab fa-instagram"></i> Instagram</a><br />
+					<a href="#"><i class="fab fa-tiktok"></i> TikTok</a><br />
+					<a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+				</p>
+			</div>
+		</div>
+		<p class="copy">© 2025 NeoShop — Todos os direitos reservados.</p>
+	</footer>
+
+</body>
+</html>

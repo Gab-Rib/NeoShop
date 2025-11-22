@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout — NeoShop</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="logo" href="index.html">NeoShop</a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="carrinho.html">Carrinho</a>
+                <a class="active" href="checkout.html">Checkout</a>
+                <a href="login.html" id="login-area">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="padding: 24px 0;">
+
+        <h1 class="section-title">Finalizar Compra</h1>
+
+        <!-- Resumo -->
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th class="right">Preço</th>
+                    </tr>
+                </thead>
+
+                <tbody id="checkout-items"></tbody>
+
+                <tfoot>
+                    <tr>
+                        <td><strong>Subtotal</strong></td>
+                        <td class="right" id="subtotal">R$ 0,00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Frete</strong></td>
+                        <td class="right" id="frete-valor">R$ 0,00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total</strong></td>
+                        <td class="right" id="total-final">R$ 0,00</td>
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+
+        <!-- Frete -->
+        <div style="margin-top: 18px;">
+            <h3>Calcular Frete</h3>
+
+            <div class="frete-row">
+                <input type="text" id="cep" placeholder="Digite o CEP" maxlength="9">
+                <button class="btn" id="btn-calcular-frete">Calcular</button>
+            </div>
+
+            <p id="frete-msg"></p>
+        </div>
+
+        <!-- Pagamento -->
+        <div style="margin-top: 22px;">
+            <h3>Forma de Pagamento</h3>
+
+            <label><input type="radio" name="pagamento" value="cartao" checked> Cartão de Crédito</label><br>
+            <label><input type="radio" name="pagamento" value="boleto"> Boleto</label><br>
+            <label><input type="radio" name="pagamento" value="pix"> PIX</label>
+        </div>
+
+        <!-- Finalizar -->
+        <button class="btn btn-lg" style="margin-top: 28px;" id="btn-finalizar">Finalizar Compra</button>
+
+    </div>
+
+    <!-- IMPORTANTE: script.js primeiro -->
+    <script src="script.js"></script>
+
+    <!-- Depois o script interno -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            function renderCheckout() {
+                const cart = getCart();
+                const tbody = document.getElementById("checkout-items");
+
+                if (!cart || cart.length === 0) {
+                    tbody.innerHTML = `
+                    <tr><td colspan="2">Seu carrinho está vazio.</td></tr>
+                `;
+                    return;
+                }
+
+                let subtotal = 0;
+                let html = "";
+
+                cart.forEach(item => {
+                    subtotal += item.price * item.qty;
+
+                    html += `
+                        <tr>
+                            <td>${item.title} (x${item.qty})</td>
+                            <td class="right">R$ ${item.price.toFixed(2).replace(".", ",")}</td>
+                        </tr>
+                    `;
+                });
+
+                tbody.innerHTML = html;
+
+                document.getElementById("subtotal").textContent =
+                    "R$ " + subtotal.toFixed(2).replace(".", ",");
+
+                document.getElementById("frete-valor").textContent = "R$ 0,00";
+                document.getElementById("total-final").textContent =
+                    "R$ " + subtotal.toFixed(2).replace(".", ",");
+            }
+
+            renderCheckout();
+
+            // Frete
+            let freteCalculado = 0;
+
+            document.getElementById("btn-calcular-frete").addEventListener("click", () => {
+                const cep = document.getElementById("cep").value.trim();
+                const msg = document.getElementById("frete-msg");
+
+                if (cep.length < 8) {
+                    msg.textContent = "CEP inválido.";
+                    return;
+                }
+
+                freteCalculado = calcularFrete(cep);
+
+                msg.textContent = "Frete: R$ " + freteCalculado.toFixed(2).replace(".", ",");
+
+                const subtotal = Number(
+                    document.getElementById("subtotal").textContent
+                        .replace("R$ ", "")
+                        .replace(".", "")
+                        .replace(",", ".")
+                );
+
+                const total = subtotal + freteCalculado;
+
+                document.getElementById("frete-valor").textContent =
+                    "R$ " + freteCalculado.toFixed(2).replace(".", ",");
+
+                document.getElementById("total-final").textContent =
+                    "R$ " + total.toFixed(2).replace(".", ",");
+            });
+
+            // Finalizar
+            document.getElementById("btn-finalizar").addEventListener("click", () => {
+
+                const user = getLoggedUser();
+                if (!user) {
+                    alert("Você precisa estar logado.");
+                    return;
+                }
+
+                const cart = getCart();
+                if (!cart || cart.length === 0) {
+                    alert("Carrinho vazio.");
+                    return;
+                }
+
+                const metodo = document.querySelector("input[name='pagamento']:checked").value;
+                const cep = document.getElementById("cep").value.trim();
+
+                const result = finalizePurchase(cart, metodo, cep);
+
+                if (result.success) {
+                    window.location.href = "historico.html";
+                } else {
+                    alert(result.message);
+                }
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
